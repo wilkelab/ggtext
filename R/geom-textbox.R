@@ -16,7 +16,9 @@
 #' * **`label`**
 #' * `alpha`
 #' * `box.colour` Color of box outline. Overrides `colour`.
+#' * `box.height` Height in millimetres. Missing values use the `height` parameter.
 #' * `box.size` Width of box outline.
+#' * `box.width` Width in millimetres. Missing values use the `width` parameter.
 #' * `colour` Default color of box text and box outline.
 #' * `family`
 #' * `fontface`
@@ -39,6 +41,7 @@
 #' @param width,height Unit values specifying the width and height of
 #'   the text box (including margins!). If `height = NULL` (the default),
 #'   the height is chosen automatically to accommodate all the text.
+#'   Map `box.width` or `box.height` to override these values for individual boxes.
 #' @param minwidth,maxwidth,minheight,maxheight Unit values specifying
 #'   the minimum and maximum values for `width` and `height`, respectively.
 #'   If set to `NULL`, are not enforced.
@@ -131,7 +134,7 @@ GeomTextBox <- ggproto("GeomTextBox", Geom,
     colour = "black", fill = "white", size = 3.88, hjust = 0.5,
     vjust = 0.5, halign = 0, valign = 1, alpha = NA, family = "",
     fontface = 1, lineheight = 1.2, text.colour = NULL, box.colour = NULL,
-    box.size = 0.25, orientation = "upright"
+    box.size = 0.25, orientation = "upright", box.width = NULL, box.height = NULL
   ),
 
   draw_panel = function(data, panel_params, coord, 
@@ -172,6 +175,13 @@ make_textbox_grob <- function(data,
                               box.r = unit(5.5, "pt"),
                               width = unit(2, "inch"), minwidth = NULL, maxwidth = NULL,
                               height = NULL, minheight = NULL, maxheight = NULL) {
+  if (!is.null(data$box.width) && !is.na(data$box.width)) {
+    width <- unit(data$box.width, "mm")
+  }
+  if (!is.null(data$box.height) && !is.na(data$box.height)) {
+    height <- unit(data$box.height, "mm")
+  }
+
   textbox_grob(
     data$label,
     data$x, data$y, default.units = "native",

@@ -116,7 +116,8 @@ box.}
 
 \item{width, height}{Unit values specifying the width and height of
 the text box (including margins!). If \code{height = NULL} (the default),
-the height is chosen automatically to accommodate all the text.}
+the height is chosen automatically to accommodate all the text.
+Map \code{box.width} or \code{box.height} to override these values for individual boxes.}
 
 \item{minwidth, maxwidth, minheight, maxheight}{Unit values specifying
 the minimum and maximum values for \code{width} and \code{height}, respectively.
@@ -160,7 +161,9 @@ aesthetics are in bold; select aesthetics are annotated):
 \item \strong{\code{label}}
 \item \code{alpha}
 \item \code{box.colour} Color of box outline. Overrides \code{colour}.
+\item \code{box.height} Height in millimetres. Missing values use the \code{height} parameter.
 \item \code{box.size} Width of box outline.
+\item \code{box.width} Width in millimetres. Missing values use the \code{width} parameter.
 \item \code{colour} Default color of box text and box outline.
 \item \code{family}
 \item \code{fontface}
