@@ -31,3 +31,32 @@ test_that("visual tests", {
   
   expect_doppelganger("Rotated boxes w/ colors and alignments", p)
 })
+
+test_that("box dimensions can be mapped independently", {
+  textboxes <- function(grob) {
+    if (inherits(grob, "textbox_grob")) return(list(grob))
+    children <- if (inherits(grob, "gtable")) grob$grobs else grob$children
+    unlist(lapply(children, textboxes), recursive = FALSE)
+  }
+
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  data <- data.frame(
+    x = 1:3, y = 1:3, label = c("A", "B", "C"),
+    width = c(12, 30, NA), height = c(8, 18, NA)
+  )
+  p <- ggplot(data, aes(x, y, label = label)) +
+    geom_textbox(
+      aes(box.width = width, box.height = height),
+      width = grid::unit(24, "mm"), height = grid::unit(12, "mm")
+    )
+  boxes <- textboxes(ggplotGrob(p))
+  widths <- vapply(boxes, function(box) {
+    grid::convertWidth(grid::grobWidth(box), "mm", valueOnly = TRUE)
+  }, numeric(1), USE.NAMES = FALSE)
+  heights <- vapply(boxes, function(box) {
+    grid::convertHeight(grid::grobHeight(box), "mm", valueOnly = TRUE)
+  }, numeric(1), USE.NAMES = FALSE)
+  expect_equal(widths, c(12, 30, 24))
+  expect_equal(heights, c(8, 18, 12))
+})

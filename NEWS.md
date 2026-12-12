@@ -1,5 +1,7 @@
 # ggtext 0.2
 
+- `geom_textbox()` accepts mapped `box.width` and `box.height` in millimetres (#127).
+
 - Add richtext legend key (@teunbrand, #112).
 
 # ggtext 0.1.2
