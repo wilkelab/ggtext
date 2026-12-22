@@ -104,6 +104,9 @@ element_grob.element_markdown <- function(element, label = "", x = NULL, y = NUL
   )
   
   mrg <- fixup_margins(element$rotate_margins, margin, angle)
+
+  # Rendering Markdown can initialize or advance the random number generator.
+  withr::local_preserve_seed()
   
   if (isTRUE(mrg$native_margins)) {
     richtext_grob(

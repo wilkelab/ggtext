@@ -33,7 +33,8 @@ Imports:
     grid,
     gridtext,
     rlang,
-    scales
+    scales,
+    withr (>= 2.3.0)
 Suggests:
     cowplot,
     dplyr,
