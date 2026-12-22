@@ -144,3 +144,21 @@ test_that("visual tests", {
     cowplot::plot_grid(p1, p2, p3, p4)
   )
 })
+
+test_that("Markdown axis titles preserve the random seed", {
+  withr::local_preserve_seed()
+  p <- ggplot(mtcars, aes(mpg, hp)) +
+    geom_point() +
+    labs(x = "a _b_") +
+    theme(axis.title.x = element_markdown())
+
+  set.seed(123)
+  seed <- .Random.seed
+  invisible(ggplotGrob(p))
+  expect_identical(.Random.seed, seed)
+
+  rm(list = ".Random.seed", envir = .GlobalEnv)
+  gt <- ggplotGrob(p)
+  expect_false(exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE))
+  expect_s3_class(gt, "gtable")
+})
